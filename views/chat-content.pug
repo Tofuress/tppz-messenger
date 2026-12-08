@@ -1,0 +1,23 @@
+.chat-grid(class=partner ? 'private' : '')
+  unless partner
+    aside.online
+      h2 в сети
+      ul
+        each person in online
+          li
+            span= person.nickname
+            if person.id === user.id
+              small Вы
+            else
+              a(href='/chat/private/' + person.id aria-label='Приватный чат с ' + person.nickname) написать
+        else
+          li нет активных пользователей
+  section.messages(aria-label='Сообщения' tabindex='0')
+    each message in messages
+      article.message(class=message.senderId === user.id ? 'mine' : '')
+        .message-meta
+          strong= message.sender.nickname
+          time(datetime=message.createdAt.toISOString())= formatDate(message.createdAt)
+        p= message.body
+    else
+      p.empty сообщений пока нет

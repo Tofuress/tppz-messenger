@@ -1,0 +1,6 @@
+extends layout
+
+block content
+  section.card.narrow
+    h1= title
+    a.button(href=back || (user ? '/chat/global' : '/')) Вернуться

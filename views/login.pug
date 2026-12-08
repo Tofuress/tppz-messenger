@@ -1,0 +1,17 @@
+extends layout
+
+block content
+  section.card.narrow
+    h1 вход
+    if error
+      p.notice.error(role='alert')= error
+    form.stack(action='/login' method='post')
+      label
+        | логин
+        input(name='login' value=(values && values.login) required maxlength='32' autocomplete='username')
+      label
+        | пароль
+        input(type='password' name='password' required autocomplete='current-password')
+      button войти
+    p
+      a(href='/register') зарегистрироваться

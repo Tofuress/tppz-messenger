@@ -1,0 +1,56 @@
+body {
+  margin: 16px;
+  font-family: Arial, sans-serif;
+}
+
+header a {
+  margin-right: 12px;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+input,
+textarea {
+  display: block;
+}
+
+textarea {
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+}
+
+.actions a {
+  margin-right: 12px;
+}
+
+.messages {
+  height: 240px;
+  overflow: auto;
+  border: 1px solid gray;
+  padding: 8px;
+}
+
+.message {
+  border-bottom: 1px solid lightgray;
+  padding: 6px 0;
+  overflow-wrap: anywhere;
+}
+
+.message p {
+  margin: 4px 0;
+  white-space: pre-wrap;
+}
+
+time {
+  margin-left: 8px;
+  color: gray;
+}
+
+.composer,
+.logout {
+  margin-top: 12px;
+}

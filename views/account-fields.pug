@@ -1,0 +1,7 @@
+label
+  | ник
+  input(name='nickname' value=(values ? values.nickname : (user && user.nickname)) required minlength='2' maxlength='40' autocomplete='nickname')
+label
+  | логин
+  input(name='login' value=(values ? values.login : (user && user.login)) required minlength='3' maxlength='32' autocomplete='username')
+small 3–32 символа, латинские буквы, цифры, точка, дефис или подчёркивание

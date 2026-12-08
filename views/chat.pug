@@ -1,0 +1,20 @@
+extends layout
+
+block nav
+  nav
+    if partner
+      a(href='/chat/global') глобальный чат
+    a(href='/profile') профиль
+
+block content
+  section.card.chat
+    h1= partner ? 'Чат с ' + partner.nickname : 'глобальный чат'
+    #chat-content(data-updates=chatPath + '/updates')
+      include chat-content
+    form.composer(action=chatPath method='post')
+      label
+        span сообщение
+        textarea(name='message' required maxlength='1000' rows='2' placeholder='напишите сообщение')
+      button отправить
+  script
+    include ../public/chat.js

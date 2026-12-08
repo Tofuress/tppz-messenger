@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int       @id @default(autoincrement())
+  nickname      String    @unique
+  login         String    @unique
+  passwordHash  String
+  createdAt     DateTime  @default(now())
+  sessions      Session[]
+  sent          Message[] @relation("Sender")
+  received      Message[] @relation("Recipient")
+}
+
+model Session {
+  id         String   @id
+  userId     Int
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lastSeenAt DateTime  @default(now())
+  expiresAt  DateTime
+
+  @@index([userId, expiresAt, lastSeenAt])
+}
+
+model Message {
+  id          Int      @id @default(autoincrement())
+  body        String
+  createdAt   DateTime @default(now())
+  senderId    Int
+  sender      User     @relation("Sender", fields: [senderId], references: [id])
+  recipientId Int?
+  recipient   User?    @relation("Recipient", fields: [recipientId], references: [id], onDelete: Restrict)
+
+  @@index([recipientId, id])
+  @@index([senderId, recipientId, id])
+}

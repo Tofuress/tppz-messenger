@@ -1,0 +1,16 @@
+extends layout
+
+block content
+  section.card.narrow
+    h1 регистрация
+    if error
+      p.notice.error(role='alert')= error
+    form.stack(action='/register' method='post')
+      include account-fields
+      label
+        | пароль
+        input(type='password' name='password' required minlength='8' maxlength='72' autocomplete='new-password')
+      small от 8 символов и до 72 байт
+      button зарегистрироваться
+    p
+      a(href='/login') войти
